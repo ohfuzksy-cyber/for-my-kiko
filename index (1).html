@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Kiko</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Heart animations - more hearts everywhere */
+        .heart {
+            position: absolute;
+            color: #e91e63;
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .heart:nth-child(odd) {
+            animation-delay: -2s;
+        }
+        .heart:nth-child(even) {
+            animation-delay: -4s;
+        }
+        .heart:nth-child(3n) {
+            animation-delay: -1s;
+        }
+        .heart:nth-child(4n) {
+            animation-delay: -3s;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        /* Additional scattered hearts for "everywhere" effect */
+        .scattered-heart {
+            position: absolute;
+            color: #e91e63;
+            font-size: 15px;
+            opacity: 0.5;
+            animation: pulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .letter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .letter {
+            background: #fff;
+            padding: 20px;
+            border: 2px solid #e91e63;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .letter:hover {
+            transform: scale(1.02);
+        }
+        .letter h2 {
+            color: #e91e63;
+            margin-bottom: 10px;
+        }
+        .letter p {
+            line-height: 1.6;
+        }
+        .full-letter {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff;
+            border: 2px solid #e91e63;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+        button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #c2185b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart" style="left: 5%;">❤️</div>
+    <div class="heart" style="left: 10%;">💖</div>
+    <div class="heart" style="left: 15%;">💕</div>
+    <div class="heart" style="left: 20%;">💗</div>
+    <div class="heart" style="left: 25%;">💓</div>
+    <div class="heart" style="left: 30%;">💘</div>
+    <div class="heart" style="left: 35%;">💞</div>
+    <div class="heart" style="left: 40%;">💝</div>
+    <div class="heart" style="left: 45%;">💟</div>
+    <div class="heart" style="left: 50%;">❤️</div>
+    <div class="heart" style="left: 55%;">💖</div>
+    <div class="heart" style="left: 60%;">💕</div>
+    <div class="heart" style="left: 65%;">💗</div>
+    <div class="heart" style="left: 70%;">💓</div>
+    <div class="heart" style="left: 75%;">💘</div>
+    <div class="heart" style="left: 80%;">💞</div>
+    <div class="heart" style="left: 85%;">💝</div>
+    <div class="heart" style="left: 90%;">💟</div>
+    <div class="heart" style="left: 95%;">❤️</div>
+
+    <!-- Scattered hearts everywhere -->
+    <div class="scattered-heart" style="top: 10%; left: 5%;">💖</div>
+    <div class="scattered-heart" style="top: 20%; left: 15%;">💕</div>
+    <div class="scattered-heart" style="top: 30%; left: 25%;">💗</div>
+    <div class="scattered-heart" style="top: 40%; left: 35%;">💓</div>
+    <div class="scattered-heart" style="top: 50%; left: 45%;">💘</div>
+    <div class="scattered-heart" style="top: 60%; left: 55%;">💞</div>
+    <div class="scattered-heart" style="top: 70%; left: 65%;">💝</div>
+    <div class="scattered-heart" style="top: 80%; left: 75%;">💟</div>
+    <div class="scattered-heart" style="top: 15%; left: 85%;">❤️</div>
+    <div class="scattered-heart" style="top: 25%; left: 95%;">💖</div>
+    <div class="scattered-heart" style="top: 35%; left: 5%;">💕</div>
+    <div class="scattered-heart" style="top: 45%; left: 15%;">💗</div>
+    <div class="scattered-heart" style="top: 55%; left: 25%;">💓</div>
+    <div class="scattered-heart" style="top: 65%; left: 35%;">💘</div>
+    <div class="scattered-heart" style="top: 75%; left: 45%;">💞</div>
+    <div class="scattered-heart" style="top: 85%; left: 55%;">💝</div>
+    <div class="scattered-heart" style="top: 5%; left: 65%;">💟</div>
+    <div class="scattered-heart" style="top: 50%; left: 75%;">❤️</div>
+    <div class="scattered-heart" style="top: 30%; left: 85%;">💖</div>
+    <div class="scattered-heart" style="top: 60%; left: 95%;">💕</div>
+
+    <div class="container">
+        <h1>To My Kiko</h1>
+        <p style="text-align: center;">Click on a letter to see my love for you.</p>
+        <div class="letter-list">
+            <div class="letter" onclick="showLetter(1)">
+                <h2>My Love for You</h2>
+                <p>This is so corny hehe, but I really want to say how much I adore you...</p>
+            </div>
+            <div class="letter" onclick="showLetter(2)">
+                <h2>My Love for You</h2>
+                <p>A song I dedicate for you: Last Night on Earth - Green Day...</p>
+            </div>
+        </div>
+        <div id="full-letter" class="full-letter"></div>
+    </div>
+
+    <script>
+        const letters = {
+            1: `My Dear Kiko,
+
+This is so corny hehe, but I really want to say how much I adore you, wholeheartedly. Everytime we're together, I feel nothing but ease. I am the happiest that I've ever been, whenever when I'm with you. I am completely, and perfectly incandescently happy in your presence:) There's a lot to say, but I'm too shy to utter it out loud.
+You have bewitched me body and soul. And I love, I love, I love you. I never wish to be parted from you, from this day on. 
+
+Lastly, I'm sorry if this is the only gift I have for you for this Valentine's, hehe. I will bawi next time:)
+
+Mall of asia, moa, mwaa, mwuah, mwua, and malupit na ads
+
+With all my heart,
+Claris`,
+            2: `A song I dedicate for you
+
+Last Night on Earth - Green Day
+
+I text a postcard sent to you
+Did it go through?
+Sendin' all my love to you
+You are the moonlight of my life
+Every night
+Givin' all my love to you
+My beatin' heart belongs to you
+I walked for miles 'til I found you
+I'm here to honour you
+If I lose everything in the fire
+I'm sendin' all my love to you
+With every breath that I am worth
+Here on Earth
+I'm sendin' all my love to you
+So if you dare to second-guess
+You can rest
+Assured that all my love's for you
+My beatin' heart belongs to you
+I walked for miles 'til I found you
+I'm here to honour you
+If I lose everything in the fire
+Did I ever make it through?`
+        };
+
+        function showLetter(id) {
+            const letterDiv = document.getElementById('full-letter');
+            letterDiv.innerHTML = letters[id];
+            letterDiv.style.display = 'block';
+            letterDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
